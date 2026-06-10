@@ -423,8 +423,9 @@ function StagePylon({
         <meshBasicMaterial color={color} transparent opacity={hovered ? 0.55 : 0.28} toneMapped={false} />
       </mesh>
       <pointLight position={[0, 0.4, 1.4]} intensity={hovered ? 16 : 7} distance={9} color={color} />
-      {/* label */}
-      <Html center position={[0, 2.1, 0]} className="pin-html" zIndexRange={[20, 0]}>
+      {/* label — portal into scroll.fixed: the default target is the scrolled
+          element, which shifts the label offscreen by scrollTop on pages > 0 */}
+      <Html center position={[0, 2.1, 0]} className="pin-html" zIndexRange={[20, 0]} portal={{ current: scroll.fixed }}>
         <div
           ref={label}
           className={`stage-label ${hovered ? 'stage-label--hot' : ''}`}
